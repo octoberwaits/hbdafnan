@@ -57,7 +57,7 @@
         <div class="content-card content-card--secondary">
           <span class="content-card__label"> Zindegi na milegi dubara!</span>
           <p class="content-card__text">
-            Well there won't be always perfection or gurantee in everything just like i don't know what would make you smile a bit brigter after seeing this ( ofcourse incase you are viewing thsi taile arki) but still i am writing the lines here, its better to live the moments no?
+            Well there won't be always perfection or gurantee in everything just like i don't know what would make you smile a bit brigter after seeing this ( ofcourse incase you are viewing this taile arki) but still i am writing the lines here, its better to live the moments no?
         </div>
       </section>
 
@@ -74,11 +74,11 @@
       <div class="section-divider"></div>
 
       <div class="song-prompt">
-        <p class="song-prompt__text">would you like to hear a song?</p>
+        <p class="song-prompt__text">Would you like to hear a Song?</p>
       </div>
 
       <div class="video-wrap">
-        <video playsinline preload="metadata" src="Black and Orange Aesthetic Music Player Mobile Video.mp4"></video>
+        <video playsinline preload="metadata" src="megh byparir dak.mp4"></video>
         <button class="video-playback-toggle" type="button" aria-label="Play video">▶</button>
       </div>
 
@@ -125,66 +125,22 @@
 
       <div class="section-divider"></div>
 
-      <div id="youtube-audio-player" style="width:0;height:0;visibility:hidden;position:absolute;left:-9999px;"></div>
-
     </div>
-    <script src="https://www.youtube.com/iframe_api"></script>
     <script>
-      let ytAudioPlayer;
       const videoElement = document.querySelector('.video-wrap video');
       const toggleButton = document.querySelector('.video-playback-toggle');
-
-      function onYouTubeIframeAPIReady() {
-        ytAudioPlayer = new YT.Player('youtube-audio-player', {
-          height: '0',
-          width: '0',
-          videoId: 'v34a2TOvxYc',
-          playerVars: {
-            autoplay: 0,
-            controls: 0,
-            modestbranding: 1,
-            rel: 0,
-            playsinline: 1,
-            iv_load_policy: 3,
-            disablekb: 1,
-            fs: 0,
-            showinfo: 0,
-          },
-          events: {
-            onReady: onYTReady,
-            onStateChange: onYTStateChange,
-          },
-        });
-      }
-
-      function onYTReady() {
-        updateButton();
-      }
-
-      function onYTStateChange(event) {
-        if (event.data === YT.PlayerState.ENDED) {
-          videoElement.pause();
-          updateButton();
-        }
-      }
 
       function updateButton() {
         const isPlaying = !videoElement.paused;
         toggleButton.textContent = isPlaying ? '❚❚' : '▶';
-        toggleButton.setAttribute('aria-label', isPlaying ? 'Pause audio and video' : 'Play audio and video');
+        toggleButton.setAttribute('aria-label', isPlaying ? 'Pause video' : 'Play video');
       }
 
       toggleButton.addEventListener('click', () => {
         if (videoElement.paused) {
           videoElement.play();
-          if (ytAudioPlayer && typeof ytAudioPlayer.playVideo === 'function') {
-            ytAudioPlayer.playVideo();
-          }
         } else {
           videoElement.pause();
-          if (ytAudioPlayer && typeof ytAudioPlayer.pauseVideo === 'function') {
-            ytAudioPlayer.pauseVideo();
-          }
         }
         updateButton();
       });
