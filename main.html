@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Afnan’s Birthday</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Roboto:wght@300;400;500;700&family=Patrick+Hand&display=swap"
+      rel="stylesheet"
+    />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="page-header">
+        <div class="brand">
+          <a class="brand__title" href="index.html">Afnan's Birthday</a>
+          <span class="brand__meta">by OCTOBER</span>
+        </div>
+      </header>
+
+      <section class="hero-block hero-block--main">
+        <div class="hero-card-wrap">
+          <img src="card-hero.jpg" alt="Happy Birthday card" />
+        </div>
+        <div class="hero-block__content">
+          <p class="hero__eyebrow">A random question :3</p>
+          <h1 class="hero__title">Tomay Doraemon dakle ki khub beshi shomossha?</h1>
+              
+
+        </div>
+      </section>
+
+      <div class="section-divider"></div>
+
+      <section class="content-section">
+        <div class="content-card">
+          <span class="content-card__label">Thank you!</span>
+          <p class="content-card__text">
+            Sometimes We thank people for simply existing at the same time as us. Life is so amazing no? In this short span of life we get to know the few choosen ones from the millions of people from this world! Although ydk me but yet thank you , thank you for existing  and for taking birth, na hole ami ekhon kar birtday site banatam :3
+        </div>
+      </section>
+
+      <div class="hero-block__overlay hero-block__overlay--section"></div>
+
+      <div class="greeting-section">
+        <p class="greeting-line"> Ekta hotasha</p>
+        <div class="greeting-img-wrap">
+          <img src="greeting-card.jpg" alt="Greeting card" />
+        </div>
+      </div>
+
+      <section class="content-section">
+        <div class="content-card content-card--secondary">
+          <span class="content-card__label"> Zindegi na milegi dubara!</span>
+          <p class="content-card__text">
+            Well there won't be always perfection or gurantee in everything just like i don't know what would make you smile a bit brigter after seeing this ( ofcourse incase you are viewing thsi taile arki) but still i am writing the lines here, its better to live the moments no?
+        </div>
+      </section>
+
+      <div class="section-image-wrap">
+        <img src="section-image.jpg" alt="Decorative section image" />
+      </div>
+
+      <div class="section-divider section-divider--compact"></div>
+
+      <div class="section-image-wrap">
+        <img src="final-image.jpg" alt="Full width section image" />
+      </div>
+
+      <div class="section-divider"></div>
+
+      <div class="song-prompt">
+        <p class="song-prompt__text">would you like to hear a song?</p>
+      </div>
+
+      <div class="video-wrap">
+        <video playsinline preload="metadata" src="Black and Orange Aesthetic Music Player Mobile Video.mp4"></video>
+        <button class="video-playback-toggle" type="button" aria-label="Play video">▶</button>
+      </div>
+
+      <div class="section-divider"></div>
+
+      <div class="friend-note">
+        <p class="friend-note__text">Ami to ar tomar friend na ;-; i mean yeah ik you don't even know me, but i hope tomar bondhuder shathe birthday kataba and that will go good</p>
+      </div>
+
+      <div class="section-image-wrap">
+        <img src="Red and White Playful Birthday Celebration Card.jpg" alt="Red and white birthday celebration card" />
+      </div>
+
+      <div class="background-quote background-quote--srabon">
+        <div class="background-quote__overlay"></div>
+        <div class="background-quote__content">
+          <p class="background-quote__text">But how a alone birthday would be? well i hope eka eka katbe na<br>i am here to wish :3</p>
+        </div>
+      </div>
+
+      <div class="section-divider"></div>
+
+      <div class="mini-question">
+        <p class="mini-question__text">do you like ice cream?</p>
+      </div>
+
+      <div class="section-image-wrap">
+        <img src="ice cream.jpg" alt="Two ice cream cones" />
+      </div>
+
+      <div class="section-image-wrap">
+        <img src="messi goat.jpg" alt="Messi is the GOAT" />
+      </div>
+      
+      <div class="section-divider"></div>
+
+      <section class="ending-note">
+        <div class="ending-note__inner">
+          <p class="ending-note__lead">Well — If you scrolled this far, than thank you. Happy birthday again?</p>
+          <p class="ending-note__body">Bura hoye jaccho bhai, sheshh :v  obossho bepar na. Keep smiling and keep cherishing life, Miss Afnan Jahan.</p>
+          <p class="ending-note__small">Tata — and beshi beshi pani khaba, bujhso!</p>
+        </div>
+      </section>
+
+      <div class="section-divider"></div>
+
+      <div id="youtube-audio-player" style="width:0;height:0;visibility:hidden;position:absolute;left:-9999px;"></div>
+
+    </div>
+    <script src="https://www.youtube.com/iframe_api"></script>
+    <script>
+      let ytAudioPlayer;
+      const videoElement = document.querySelector('.video-wrap video');
+      const toggleButton = document.querySelector('.video-playback-toggle');
+
+      function onYouTubeIframeAPIReady() {
+        ytAudioPlayer = new YT.Player('youtube-audio-player', {
+          height: '0',
+          width: '0',
+          videoId: 'v34a2TOvxYc',
+          playerVars: {
+            autoplay: 0,
+            controls: 0,
+            modestbranding: 1,
+            rel: 0,
+            playsinline: 1,
+            iv_load_policy: 3,
+            disablekb: 1,
+            fs: 0,
+            showinfo: 0,
+          },
+          events: {
+            onReady: onYTReady,
+            onStateChange: onYTStateChange,
+          },
+        });
+      }
+
+      function onYTReady() {
+        updateButton();
+      }
+
+      function onYTStateChange(event) {
+        if (event.data === YT.PlayerState.ENDED) {
+          videoElement.pause();
+          updateButton();
+        }
+      }
+
+      function updateButton() {
+        const isPlaying = !videoElement.paused;
+        toggleButton.textContent = isPlaying ? '❚❚' : '▶';
+        toggleButton.setAttribute('aria-label', isPlaying ? 'Pause audio and video' : 'Play audio and video');
+      }
+
+      toggleButton.addEventListener('click', () => {
+        if (videoElement.paused) {
+          videoElement.play();
+          if (ytAudioPlayer && typeof ytAudioPlayer.playVideo === 'function') {
+            ytAudioPlayer.playVideo();
+          }
+        } else {
+          videoElement.pause();
+          if (ytAudioPlayer && typeof ytAudioPlayer.pauseVideo === 'function') {
+            ytAudioPlayer.pauseVideo();
+          }
+        }
+        updateButton();
+      });
+
+      videoElement.addEventListener('play', updateButton);
+      videoElement.addEventListener('pause', updateButton);
+      videoElement.addEventListener('ended', updateButton);
+      updateButton();
+    </script>
+  </body>
+</html>
