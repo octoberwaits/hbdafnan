@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Afnan’s Birthday</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="page-header">
+        <div class="brand">
+          <span class="brand__title">Afnan's Birthday</span>
+          <span class="brand__meta">by OCTOBER</span>
+        </div>
+      </header>
+
+      <section class="hero-block hero-block--main">
+        <div class="hero-card-wrap">
+          <img src="card-hero.jpg" alt="Happy Birthday card" />
+        </div>
+        <div class="hero-block__content">
+          <p class="hero__eyebrow">A random question :3</p>
+          <h1 class="hero__title">Tomay Doraemon dakle ki khub beshi shomossha?</h1>
+              
+
+        </div>
+      </section>
+
+      <div class="section-divider"></div>
+
+      <section class="content-section">
+        <div class="content-card">
+          <span class="content-card__label">Thank you!</span>
+          <p class="content-card__text">
+            Sometimes We thank people for simply existing at the same time as us. Life is so amazing no? In this short span of life we get to know the few choosen ones from the millions of people from this world! Although ydk me but yet thank you , thank you for existing  and for taking birth, na hole ami ekhon kar birtday site banatam :3
+        </div>
+      </section>
+
+      <div class="hero-block__overlay hero-block__overlay--section"></div>
+
+      <div class="greeting-section">
+        <p class="greeting-line"> Ekta hotasha</p>
+        <div class="greeting-img-wrap">
+          <img src="greeting-card.jpg" alt="Greeting card" />
+        </div>
+      </div>
+
+      <section class="content-section">
+        <div class="content-card content-card--secondary">
+          <span class="content-card__label"> Zindegi na milegi dubara!</span>
+          <p class="content-card__text">
+            Well there won't be always perfection or gurantee in everything just like i don't know what would make you smile a bit brigter after seeing this ( ofcourse incase you are viewing thsi taile arki) but still i am writing the lines here, its better to live the moments no?
+        </div>
+      </section>
+
+      <div class="section-image-wrap">
+        <img src="section-image.jpg" alt="Decorative section image" />
+      </div>
+
+      <div class="section-divider section-divider--compact"></div>
+
+      <div class="section-image-wrap">
+        <img src="final-image.jpg" alt="Full width section image" />
+      </div>
+
+      <div class="section-divider"></div>
+
+      <div class="song-prompt">
+        <p class="song-prompt__text">would you like to hear a song?</p>
+      </div>
+
+      <div class="video-wrap">
+        <video playsinline preload="metadata" src="Black and Orange Aesthetic Music Player Mobile Video.mp4"></video>
+        <button class="video-playback-toggle" type="button" aria-label="Play video">▶</button>
+      </div>
+
+      <div id="youtube-audio-player" style="width:0;height:0;visibility:hidden;position:absolute;left:-9999px;"></div>
+
+    </div>
+    <script src="https://www.youtube.com/iframe_api"></script>
+    <script>
+      let ytAudioPlayer;
+      const videoElement = document.querySelector('.video-wrap video');
+      const toggleButton = document.querySelector('.video-playback-toggle');
+
+      function onYouTubeIframeAPIReady() {
+        ytAudioPlayer = new YT.Player('youtube-audio-player', {
+          height: '0',
+          width: '0',
+          videoId: 'v34a2TOvxYc',
+          playerVars: {
+            autoplay: 0,
+            controls: 0,
+            modestbranding: 1,
+            rel: 0,
+            playsinline: 1,
+            iv_load_policy: 3,
+            disablekb: 1,
+            fs: 0,
+            showinfo: 0,
+          },
+          events: {
+            onReady: onYTReady,
+            onStateChange: onYTStateChange,
+          },
+        });
+      }
+
+      function onYTReady() {
+        updateButton();
+      }
+
+      function onYTStateChange(event) {
+        if (event.data === YT.PlayerState.ENDED) {
+          videoElement.pause();
+          updateButton();
+        }
+      }
+
+      function updateButton() {
+        const isPlaying = !videoElement.paused;
+        toggleButton.textContent = isPlaying ? '❚❚' : '▶';
+        toggleButton.setAttribute('aria-label', isPlaying ? 'Pause audio and video' : 'Play audio and video');
+      }
+
+      toggleButton.addEventListener('click', () => {
+        if (videoElement.paused) {
+          videoElement.play();
+          if (ytAudioPlayer && typeof ytAudioPlayer.playVideo === 'function') {
+            ytAudioPlayer.playVideo();
+          }
+        } else {
+          videoElement.pause();
+          if (ytAudioPlayer && typeof ytAudioPlayer.pauseVideo === 'function') {
+            ytAudioPlayer.pauseVideo();
+          }
+        }
+        updateButton();
+      });
+
+      videoElement.addEventListener('play', updateButton);
+      videoElement.addEventListener('pause', updateButton);
+      videoElement.addEventListener('ended', updateButton);
+      updateButton();
+    </script>
+  </body>
+</html>
+
+
+#####
+
+:root {
+  color-scheme: light;
+  font-family: 'Inter', sans-serif;
+  background: #f2efe9;
+  color: #1f1b17;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: #f2efe9;
+}
+
+.page-shell {
+  width: min(100%, 1000px);
+  margin: 0 auto;
+  padding: 2rem 1.5rem 3rem;
+}
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem 0 1.5rem;
+  border-bottom: 1px solid rgba(31, 27, 23, 0.08);
+}
+
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+
+.brand__title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.brand__meta {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.95rem;
+  color: #6f665d;
+  font-style: italic;
+  letter-spacing: 0.05em;
+}
+
+.page-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.8rem;
+  height: 2.8rem;
+  border-radius: 18px;
+  border: 1px solid rgba(31, 27, 23, 0.16);
+  background: #fff;
+  cursor: pointer;
+}
+
+.search-button {
+  position: relative;
+}
+
+.search-button::before,
+.search-button::after {
+  content: '';
+  position: absolute;
+  background: #1f1b17;
+}
+
+.search-button::before {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  top: 10px;
+  left: 10px;
+}
+
+.search-button::after {
+  width: 2px;
+  height: 8px;
+  transform: rotate(45deg);
+  right: 8px;
+  bottom: 8px;
+}
+
+.menu-button {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.4rem;
+}
+
+.menu-button span {
+  display: block;
+  width: 1.2rem;
+  height: 2px;
+  background: #1f1b17;
+}
+
+.top-hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 32px;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+}
+
+.top-hero__bg {
+  position: absolute;
+  inset: 0;
+  background-image: url('IMG_0978.PNG');
+  background-size: cover;
+  background-position: center 28%;
+  opacity: 0.18;
+  filter: grayscale(18%) saturate(0.9);
+}
+
+.top-hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(242, 239, 233, 0.96) 0%, rgba(242, 239, 233, 1) 100%);
+}
+
+.hero-block {
+  position: relative;
+  overflow: hidden;
+  width: 100vw;
+  max-width: none;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+  margin-top: 0.3rem;
+  padding: 0rem 0 3rem;
+  border-radius: 0;
+}
+
+.hero-block__bg {
+  position: absolute;
+  inset: 0;
+  background-image: url('IMG_0978.PNG');
+  background-size: cover;
+  background-position: center center;
+  opacity: 0.58;
+  filter: grayscale(30%) saturate(0.95);
+}
+
+.hero-block__overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(242, 239, 233, 0.55);
+}
+
+.hero-block__overlay.hero-block__overlay--section {
+  position: relative;
+  inset: auto;
+  display: block;
+  width: 100%;
+  height: 0.9rem;
+  background: rgba(31, 27, 23, 0.06);
+  border-radius: 999px;
+  margin: 1.5rem 0;
+  transform: translateY(-1.7cm);
+  will-change: transform;
+}
+
+.hero-block__content {
+  position: relative;
+  z-index: 1;
+  padding: 0 2rem 2rem;
+  max-width: 640px;
+}
+
+.hero-card-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem 0 0.5rem;
+  background: transparent;
+}
+
+.hero-card {
+  max-width: 740px;
+  width: 92%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  box-shadow: 0 28px 60px rgba(31,27,23,0.08);
+  border-radius: 8px;
+  background: white;
+}
+
+/* Ensure any direct image inside the hero wrapper is visible without side gaps */
+.hero-card-wrap > img {
+  max-width: 100%;
+  width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+.hero__eyebrow {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.35em;
+  color: #8c8477;
+}
+
+.hero__title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  color: #1f1b17;
+  margin: 2rem 0 0;
+  max-width: 10ch;
+}
+
+.hero__highlight {
+  color: #3f7d4f;
+  font-weight: 700;
+}
+
+.hero__cta {
+  display: inline-flex;
+  align-items: center;
+  padding: 0;
+  margin-top: 2rem;
+  color: #1f1b17;
+  background: transparent;
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  border-bottom: 1px solid rgba(31, 27, 23, 0.28);
+  transition: transform 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.hero__cta::after {
+  content: '→';
+  display: inline-block;
+  margin-left: 0.35rem;
+  transform: translateX(0);
+  transition: transform 0.25s ease;
+}
+
+.hero__cta:hover,
+.hero__cta:focus-visible {
+  transform: translateY(-2px);
+  color: #0f0d0b;
+  border-color: rgba(31, 27, 23, 0.6);
+}
+
+.hero__cta:hover::after,
+.hero__cta:focus-visible::after {
+  transform: translateX(0.2rem);
+}
+
+.section-divider {
+  height: 1px;
+  width: 100%;
+  background: rgba(31, 27, 23, 0.08);
+  margin: 0.3rem 0 2rem;
+}
+
+.section-divider.section-divider--compact {
+  margin-bottom: 0.6rem;
+}
+
+.section-preview { 
+  padding-top: 2rem;
+  max-width: 620px;
+}
+
+.section-preview__eyebrow {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.35em;
+  color: #8c8477;
+  margin-bottom: 1rem;
+}
+
+.section-preview__text {
+  max-width: 520px;
+  font-size: 1rem;
+  line-height: 1.95;
+  color: #5c5449;
+}
+
+.content-section {
+  padding-bottom: 2rem;
+}
+
+/* Greeting section styles */
+.greeting-section {
+  text-align: center;
+  padding: 0;
+}
+
+.greeting-line {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1rem, 2.2vw, 1.25rem);
+  color: #4a443f;
+  margin: 0 0 0.75rem;
+  transform: translateY(-2cm);
+  will-change: transform;
+}
+
+.greeting-img-wrap {
+  position: relative;
+  width: 100vw;
+  left: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+  transform: translateY(-2cm);
+  will-change: transform;
+}
+
+.greeting-img-wrap img {
+  width: 100vw;
+  max-width: none;
+  height: auto;
+  display: block;
+  margin: 0;
+}
+
+/* Full-bleed section image */
+.section-image-wrap {
+  position: relative;
+  width: 100vw;
+  left: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+}
+
+.section-image-wrap img,
+.video-wrap video {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.video-wrap {
+  position: relative;
+  width: 100vw;
+  left: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+  overflow: hidden;
+}
+
+.video-wrap video {
+  max-width: 100%;
+  display: block;
+}
+
+.video-playback-toggle {
+  position: absolute;
+  left: 50%;
+  top: calc(56% + 2.5cm);
+  transform: translate(-50%, -50%);
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+  border: 1px solid rgba(31, 27, 23, 0.16);
+  background: rgba(255, 255, 255, 0.92);
+  color: #1f1b17;
+  font-size: 1.6rem;
+  font-weight: 600;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 18px 40px rgba(31, 27, 23, 0.16);
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.video-playback-toggle:hover {
+  transform: translate(-50%, -10%) scale(0.85);
+  background: rgba(255, 255, 255, 1);
+}
+
+.video-wrap video::-webkit-media-controls {
+  display: none !important;
+}
+
+.video-wrap video {
+  -webkit-appearance: none;
+}
+
+.background-quote {
+  position: relative;
+  width: 100vw;
+  left: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+  min-height: 50vh;
+  display: grid;
+  place-items: center;
+  background-image: url('IMG_5899.PNG');
+  background-size: cover;
+  background-position: center center;
+  overflow: hidden;
+}
+
+.background-quote__overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(31, 27, 23, 0.28);
+}
+
+.background-quote__content {
+  position: relative;
+  z-index: 1;
+  padding: 3rem 1.5rem;
+  text-align: center;
+  width: min(100%, 900px);
+}
+
+.background-quote__text {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(2rem, 5vw, 3.6rem);
+  line-height: 1.05;
+  color: #fff;
+  text-shadow: 0 20px 35px rgba(0, 0, 0, 0.28);
+  margin: 0;
+}
+
+.song-prompt {
+  width: 100vw;
+  left: 50%;
+  position: relative;
+  margin-left: -50vw;
+  margin-right: -50vw;
+  background: #f2efe9;
+  padding: 1.5rem 0 2rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.song-prompt__text {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(2rem, 5vw, 3rem);
+  color: #1f1b17;
+  text-align: center;
+  margin: 0;
+}
+
+@media (max-width: 640px) {
+  .background-quote {
+    min-height: 45vh;
+  }
+
+  .background-quote__text {
+    font-size: clamp(1.8rem, 8vw, 2.8rem);
+  }
+}
+.content-card {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(31, 27, 23, 0.08);
+  box-shadow: 0 22px 45px rgba(31, 27, 23, 0.06);
+  border-radius: 26px;
+  padding: 2rem;
+  margin-bottom: 1.75rem;
+}
+
+.content-card--secondary {
+  background: rgba(245, 241, 236, 0.92);
+}
+
+.content-card__label {
+  display: inline-flex;
+  text-transform: uppercase;
+  letter-spacing: 0.4em;
+  font-size: 0.75rem;
+  color: #8d8578;
+  margin-bottom: 1rem;
+}
+
+.content-card__text {
+  font-size: 1rem;
+  line-height: 1.95;
+  color: #524b44;
+}
+
+@media (max-width: 640px) {
+  .page-shell {
+    padding: 1.5rem 1rem 2rem;
+  }
+
+  .page-header {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .hero-block__content {
+    padding: 3rem 1rem 2.5rem;
+  }
+
+  .hero__title {
+    font-size: clamp(2.4rem, 12vw, 3.4rem);
+    max-width: 100%;
+  }
+
+  .icon-button {
+    width: 2.4rem;
+    height: 2.4rem;
+  }
+
+  .page-actions {
+    gap: 0.5rem;
+  }
+}

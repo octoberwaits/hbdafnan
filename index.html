@@ -28,7 +28,7 @@
         <div class="hero-block__content">
           <p class="hero__eyebrow">HI AFNAN!!</p>
           <h1 class="hero__title">Ajke tomar birthday? Well, there is sometthing for August from <span class="hero__highlight">Otober.</span></h1>
-          <a href="main.html" class="hero__cta">click me to see</a>
+          <button id="open-password" class="hero__cta">click me to see</button>
         </div>
       </section>
 
@@ -41,5 +41,114 @@
         </p>
       </section>
     </div>
+    <!-- Password modal -->
+    <div id="passwordModal" class="modal" aria-hidden="true">
+      <div class="modal__backdrop" data-dismiss="modal"></div>
+      <div class="modal__sheet" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <button class="modal__close" aria-label="Close" data-dismiss="modal">✕</button>
+        <h3 id="modalTitle" class="modal__title">This is only for Afnan</h3>
+        <p class="modal__desc">Enter the password to view the wish.</p>
+
+        <div class="pin-wrap">
+          <input id="pinInput" class="pin-input" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]*" aria-label="Passcode" />
+          <div id="pinError" class="pin-error" aria-live="polite"></div>
+        </div>
+
+        <div class="keypad" role="group" aria-label="Numeric keypad">
+          <button class="key">1</button>
+          <button class="key">2</button>
+          <button class="key">3</button>
+          <button class="key">4</button>
+          <button class="key">5</button>
+          <button class="key">6</button>
+          <button class="key">7</button>
+          <button class="key">8</button>
+          <button class="key">9</button>
+          <button class="key key--blank" disabled></button>
+          <button class="key">0</button>
+          <button class="key key--del">⌫</button>
+        </div>
+
+        <div class="modal__actions">
+          <button id="cancelBtn" class="btn btn--muted" data-dismiss="modal">Cancel</button>
+          <button id="submitPin" class="btn btn--primary">Unlock</button>
+        </div>
+      </div>
+    </div>
+    <script>
+      (function(){
+        const PASSWORD = '7426';
+        const modal = document.getElementById('passwordModal');
+        const openBtn = document.getElementById('open-password');
+        const dismissEls = modal.querySelectorAll('[data-dismiss="modal"]');
+        const pinInput = document.getElementById('pinInput');
+        const keys = modal.querySelectorAll('.key');
+        const submitBtn = document.getElementById('submitPin');
+        const cancelBtn = document.getElementById('cancelBtn');
+        const pinError = document.getElementById('pinError');
+
+        function showModal(){
+          modal.setAttribute('aria-hidden','false');
+          pinInput.value = '';
+          pinError.textContent = '';
+          pinInput.classList.remove('shake');
+          setTimeout(()=> pinInput.focus(), 120);
+        }
+
+        function closeModal(){
+          modal.setAttribute('aria-hidden','true');
+        }
+
+        openBtn.addEventListener('click', (e)=>{ e.preventDefault(); showModal(); });
+
+        dismissEls.forEach(el => el.addEventListener('click', closeModal));
+
+        // keypad input
+        keys.forEach(k => {
+          k.addEventListener('click', ()=>{
+            if(k.classList.contains('key--del')){
+              pinInput.value = pinInput.value.slice(0,-1);
+              pinError.textContent = '';
+              return;
+            }
+            if(k.disabled) return;
+            if(pinInput.value.length >= 4) return;
+            pinInput.value = (pinInput.value + k.textContent).slice(0,4);
+            pinError.textContent = '';
+          });
+        });
+
+        // keyboard support
+        pinInput.addEventListener('input', ()=>{ pinInput.value = pinInput.value.replace(/[^0-9]/g,'').slice(0,4); pinError.textContent = '' });
+
+        function showInvalid(){
+          pinError.textContent = 'Incorrect passcode';
+          pinInput.classList.remove('shake');
+          // restart animation
+          void pinInput.offsetWidth;
+          pinInput.classList.add('shake');
+        }
+
+        function trySubmit(){
+          if(pinInput.value === PASSWORD){
+            // small success state then redirect
+            submitBtn.textContent = 'Opening…';
+            submitBtn.disabled = true;
+            setTimeout(()=> location.href = 'main.html', 350);
+          } else {
+            showInvalid();
+          }
+        }
+
+        submitBtn.addEventListener('click', trySubmit);
+        cancelBtn.addEventListener('click', closeModal);
+
+        // close with Escape
+        document.addEventListener('keydown', (e)=>{
+          if(e.key === 'Escape' && modal.getAttribute('aria-hidden') === 'false') closeModal();
+          if(e.key === 'Enter' && modal.getAttribute('aria-hidden') === 'false') trySubmit();
+        });
+      })();
+    </script>
   </body>
 </html>
